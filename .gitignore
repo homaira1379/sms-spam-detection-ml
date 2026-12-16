@@ -1,3 +1,23 @@
+# Project-specific exclusions
+
+# Dataset and generated data
+/data/*
+!/data/readme
+
+# Experiment logs
+/logs/
+
+# Generated model checkpoints
+/models/*.joblib
+
+# Individual predictions and error records
+/results/corrected_predictions.csv
+/results/test_predictions.csv
+/results/test_errors.csv
+/results/validation_errors.csv
+
+# Local development settings
+.vscode/
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

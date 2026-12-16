@@ -1,0 +1,2 @@
+Model,C,Test_Samples,Accuracy,Precision,Recall,F1_Score,True_Negatives,False_Positives,False_Negatives,True_Positives
+Tuned Linear SVM,0.5,774,0.9844961240310077,0.9772727272727273,0.8958333333333334,0.9347826086956522,676,2,10,86
