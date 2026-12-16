@@ -23,12 +23,13 @@ Rather than focusing only on accuracy, the project investigates precision, recal
 
 ## 3. Technologies Used
 
-- Python
+- Python 3.10.11
 - Pandas
 - NumPy
 - Scikit-learn
 - Matplotlib
 - Joblib
+- SciPy
 - Unittest
 - Git and GitHub
 
@@ -83,9 +84,21 @@ The preprocessing stage includes:
 
 ### Dataset Splitting and Feature Extraction
 
-The cleaned dataset is divided into training, validation, and test subsets.
+The cleaned dataset is divided into three non-overlapping subsets:
+
+| Dataset | Proportion | Purpose |
+| --- | --- | --- |
+| Training | 70% | Model training |
+| Validation | 15% | Model comparison and hyperparameter tuning |
+| Test | 15% | Final performance evaluation |
+
+Stratified sampling is used to preserve class proportions across the subsets. A fixed random seed of 42 ensures reproducible dataset splitting.
 
 TF-IDF (Term Frequency-Inverse Document Frequency) is used to transform text messages into numerical feature vectors suitable for machine learning algorithms.
+
+To prevent data leakage during feature extraction, the TF-IDF vectorizer is fitted exclusively on the training dataset. The validation and test datasets are transformed using the fitted vectorizer without refitting.
+
+The fitted vectorizer is saved using Joblib and reused during final model evaluation and prediction.
 
 ### Academic References
 
@@ -98,6 +111,7 @@ https://doi.org/10.1145/2034691.2034742
 ### Dataset Attribution and Licensing
 
 The original dataset remains the intellectual property of its respective copyright holders. The dataset license is separate from the software license provided in this project's LICENSE file.
+
 ## 5. Machine Learning Workflow
 
 ```mermaid
@@ -206,9 +220,11 @@ The final test results show that false negatives are more frequent than false po
 
 Although the model achieves high overall accuracy, approximately 10.42% of actual spam messages remain undetected.
 
-Error analysis results and prediction records are stored in the results directory.
+Error analysis results and prediction records are generated locally in the results directory.
 
 ## 10. Repository Structure
+
+The following tree describes the local project structure, including directories and outputs generated when the workflow is run. Not all generated files are tracked in Git.
 
 ```text
 sms-spam-detection-ml/
@@ -245,6 +261,15 @@ sms-spam-detection-ml/
 
 ## 11. Installation
 
+The project was developed using Python 3.10.11. Use this version to reproduce the original environment. Dependency versions are pinned in `requirements.txt`.
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/homaira1379/sms-spam-detection-ml.git
+cd sms-spam-detection-ml
+```
+
 Create a Python virtual environment:
 
 ```bash
@@ -266,7 +291,7 @@ source .venv/bin/activate
 Install the required dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## 12. Running the Machine Learning Workflow
@@ -338,6 +363,9 @@ python -m unittest discover -s tests -v
 
 ## 15. Limitations
 
+- The evaluation uses a single fixed train/validation/test split; results may vary with different splits.
+- The dataset dates from 2011 and may not represent current spam campaigns.
+
 - The dataset is imbalanced, with more legitimate messages than spam messages.
 - TF-IDF primarily represents statistical word patterns rather than contextual meaning.
 - The model does not detect every spam message.
@@ -373,4 +401,4 @@ GitHub: [homaira1379](https://github.com/homaira1379)
 
 ## 19. License
 
-See the LICENSE file for licensing information.
+The project software is distributed under the MIT License. See the [LICENSE](LICENSE) file for details. The dataset is licensed separately as described in Section 4.
